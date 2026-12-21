@@ -14,7 +14,6 @@
     "eslint",
     "prettier",
     "vitest",
-    "ng-packagr",
     "sheriff"
   ],
   "homepage": "https://github.com/JoanRoucoux/angular-starter-ui#readme",
@@ -100,7 +99,6 @@
     "husky": "9.1.7",
     "jsdom": "31.3.0",
     "lint-staged": "17.7.1",
-    "ng-packagr": "22.3.0",
     "playwright": "catalog:",
     "postcss": "8.5.35",
     "prettier": "3.10.3",
