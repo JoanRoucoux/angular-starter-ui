@@ -3,7 +3,7 @@
 [![CI](https://github.com/JoanRoucoux/angular-starter-ui/actions/workflows/ci.yml/badge.svg)](https://github.com/JoanRoucoux/angular-starter-ui/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/JoanRoucoux/angular-starter-ui)](https://github.com/JoanRoucoux/angular-starter-ui/releases)
 [![Angular](https://img.shields.io/badge/Angular-22-dd0031?logo=angular)](https://angular.dev)
-[![Storybook](https://img.shields.io/badge/Storybook-10-ff4785?logo=storybook&logoColor=white)](https://storybook.js.org)
+[![Storybook](https://img.shields.io/badge/Storybook-11-ff4785?logo=storybook&logoColor=white)](https://storybook.js.org)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 Ready-to-use Angular starter for building a design system: a publishable component library (standalone, zoneless, signals) and a Storybook workshop, with every best practice and tool already wired up.
@@ -25,7 +25,7 @@ This starter is part of a family: [starter-generator](https://github.com/JoanRou
 | [Prettier](https://prettier.io) + [sort-imports](https://github.com/trivago/prettier-plugin-sort-imports) + [tailwindcss](https://github.com/tailwindlabs/prettier-plugin-tailwindcss) | Code formatting, import ordering and class sorting        |
 | [Vitest](https://vitest.dev) + [Testing Library](https://testing-library.com/docs/angular-testing-library/intro)                                                                       | Unit tests (Angular's default runner)                     |
 | [Storybook Vitest addon](https://storybook.js.org/docs/writing-tests/integrations/vitest-addon)                                                                                        | Runs every story, its `play` function and axe in Chromium |
-| [Sheriff](https://sheriff.softarc.io)                                                                                                                                                  | Enforces module boundaries (components stay isolated)     |
+| [Sheriff](https://github.com/sheriff-arch/sheriff)                                                                                                                                     | Enforces module boundaries (components stay isolated)     |
 | [Husky](https://typicode.github.io/husky) + [lint-staged](https://github.com/lint-staged/lint-staged)                                                                                  | Git hooks (format + lint on commit)                       |
 | [commitlint](https://commitlint.js.org)                                                                                                                                                | Commit message validation (Conventional Commits)          |
 | [GitHub Actions](https://github.com/features/actions)                                                                                                                                  | CI: format, lint, unit tests, builds, interaction tests   |
@@ -84,7 +84,7 @@ projects/ui/
     `-- public-api.ts        # Exports nothing on purpose
 ```
 
-Each component lives in its own folder with its spec and stories co-located. Dependency rules, enforced at lint time by [Sheriff](https://sheriff.softarc.io) ([sheriff.config.ts](sheriff.config.ts)): components cannot import each other unless `depRules` grants it, and shared building blocks get their own module. Each folder is a module whose `index.ts` is its barrel, and files a module wants to keep private go in an `internal/` subdirectory. Each folder is also its own entry point (`ng-package.json` + `index.ts`) so a consumer pulls in only the components it imports; `public-api.ts` exports nothing and must never re-export an entry.
+Each component lives in its own folder with its spec and stories co-located. Dependency rules, enforced at lint time by [Sheriff](https://github.com/sheriff-arch/sheriff) ([sheriff.config.ts](sheriff.config.ts)): components cannot import each other unless `depRules` grants it, and shared building blocks get their own module. Each folder is a module whose `index.ts` is its barrel, and files a module wants to keep private go in an `internal/` subdirectory. Each folder is also its own entry point (`ng-package.json` + `index.ts`) so a consumer pulls in only the components it imports; `public-api.ts` exports nothing and must never re-export an entry.
 
 ## Design tokens and theming
 

@@ -19,6 +19,7 @@
     ".github/CONTRIBUTING.md",
     ".github/SECURITY.md",
     "LICENSE",
+    ".storybook/storybook.lock",
     ".github/assets",
     ".github/ISSUE_TEMPLATE",
     ".github/PULL_REQUEST_TEMPLATE.md",

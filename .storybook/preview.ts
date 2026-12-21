@@ -3,6 +3,7 @@ import type { Preview } from '@storybook/angular-vite';
 import { getPreferredColorScheme } from 'storybook/theming';
 
 import './preview.css';
+import { testRunAnnotations } from './test-run';
 import { storybookTheme } from './theme';
 
 const preview: Preview = {
@@ -22,13 +23,10 @@ const preview: Preview = {
     controls: { expanded: true },
     a11y: { test: 'error' },
     docs: { theme: storybookTheme(getPreferredColorScheme()) },
-    options: {
-      storySort: {
-        order: ['Foundations', ['Overview', 'Colors', 'Typography'], 'Inputs', 'Data display'],
-      },
-    },
   },
   tags: ['autodocs'],
+  beforeEach: testRunAnnotations.beforeEach,
+  afterEach: testRunAnnotations.afterEach,
 };
 
 export default preview;

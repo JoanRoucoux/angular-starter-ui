@@ -12,7 +12,6 @@ const config: StorybookConfig = {
   addons: ['@storybook/addon-docs', '@storybook/addon-a11y', '@storybook/addon-themes', '@storybook/addon-vitest'],
   framework: {
     name: '@storybook/angular-vite',
-    options: { compodoc: false },
   },
   viteFinal: (viteConfig) =>
     mergeConfig(viteConfig, {
@@ -30,6 +29,7 @@ const config: StorybookConfig = {
     sidebarOnboardingChecklist: false,
     menuOnboardingChecklist: false,
   },
+  storySorts: [{ order: ['Foundations', ['Overview', 'Colors', 'Typography'], 'Inputs', 'Data display'] }],
 };
 
 export default config;
