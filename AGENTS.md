@@ -15,7 +15,7 @@ Package manager: **pnpm** (version pinned in the `packageManager` field of packa
 | `pnpm install`             | Install deps                                                                                                                                        |
 | `pnpm start`               | Storybook dev server (http://localhost:6006)                                                                                                        |
 | `pnpm run test:coverage`   | Unit tests with coverage                                                                                                                            |
-| `pnpm run build`           | Library build (ng-packagr -> `dist/ui`)                                                                                                             |
+| `pnpm run build`           | Library build (`@angular/build:library` -> `dist/ui`)                                                                                               |
 | `pnpm run build-storybook` | Static Storybook build (-> `storybook-static/`)                                                                                                     |
 | `pnpm run test:storybook`  | Story tests (play functions and axe) in Chromium through the Vitest addon, light and dark (needs Chromium: `pnpm exec playwright install chromium`) |
 | `pnpm run lint`            | ESLint (includes Sheriff module-boundary rules)                                                                                                     |
@@ -25,12 +25,12 @@ Before considering a change done, run the same pipeline as CI: `format:check`, `
 
 ## Architecture
 
-- `projects/ui/<component>/`: one folder per component and one ng-packagr secondary entry point: `ng-package.json` (`{ "lib": { "entryFile": "index.ts" } }`), `index.ts` exporting the public symbols, `<name>.ts` + `<name>.spec.ts` + `<name>.stories.ts` co-located, no `.component`/`.directive` suffixes. Consumers import `<package>/<component>`.
+- `projects/ui/<component>/`: one folder per component and one secondary entry point, declared in the `exports` of `projects/ui/package.json` (`"./<component>": "./<component>/index.ts"`, which the library builder reads), `index.ts` exporting the public symbols, `<name>.ts` + `<name>.spec.ts` + `<name>.stories.ts` co-located, no `.component`/`.directive` suffixes. Consumers import `<package>/<component>`.
 - `projects/ui/src/public-api.ts`: the root entry, `export {};` on purpose. It must never re-export an entry, since a root barrel puts every component in the consumer's initial chunk.
 - Cross-entry imports in code, specs and stories go through the package path (`<package>/<component>`, mapped by `tsconfig.json` `paths` and by a `viteFinal` alias in `.storybook/main.ts`), never `../<folder>/...`. Imports inside a folder stay relative. A symbol another entry needs is exported from its `index.ts`, so it becomes public.
 - `projects/ui/styles/tokens.css`: the design tokens, shipped as a package asset (`dist/ui/styles/tokens.css`). It must stay a **pure token sheet**: no resets, no element styles. Preview-only chrome belongs in `.storybook/preview.css`.
 - `projects/ui/docs/`: Storybook "Foundations" MDX pages (overview, colors, typography).
-- `projects/ui/README.md`: the npm page of the published package, copied into `dist/ui` by ng-packagr. Keep it consistent with the root README's setup, and use absolute URLs only (npm does not resolve relative links).
+- `projects/ui/README.md`: the npm page of the published package, copied into `dist/ui` by the library build. Keep it consistent with the root README's setup, and use absolute URLs only (npm does not resolve relative links).
 - Module boundaries are enforced at lint time by Sheriff ([sheriff.config.ts](sheriff.config.ts)): **components never import each other unless `depRules` grants it**, and shared building blocks get their own module. Each component folder is a Sheriff module whose `index.ts` is its barrel; private files go in an `internal/` subdirectory.
 
 ## Release

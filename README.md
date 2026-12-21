@@ -18,7 +18,7 @@ This starter is part of a family: [starter-generator](https://github.com/JoanRou
 
 | Tool                                                                                                                                                                                   | Role                                                      |
 | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
-| [Angular](https://angular.dev) + [ng-packagr](https://github.com/ng-packagr/ng-packagr)                                                                                                | Framework and library build (Angular Package Format)      |
+| [Angular](https://angular.dev) + [library builder](https://angular.dev/tools/libraries/creating-libraries)                                                                             | Framework and library build (Angular Package Format)      |
 | [Storybook](https://storybook.js.org) (`@storybook/angular-vite`)                                                                                                                      | Component workshop: autodocs, a11y addon, theme switcher  |
 | [Tailwind CSS](https://tailwindcss.com)                                                                                                                                                | Utility-first CSS consuming the design tokens             |
 | [ESLint](https://eslint.org) + [angular-eslint](https://github.com/angular-eslint/angular-eslint) + [eslint-plugin-storybook](https://github.com/storybookjs/eslint-plugin-storybook)  | Lint for TypeScript code, templates and stories           |
@@ -68,14 +68,13 @@ Storybook is the development surface: components are built and reviewed through 
 ```txt
 .storybook/                  # Storybook config: main.ts, preview.ts (theme switcher), theme.ts, preview.css
 projects/ui/
-|-- ng-package.json          # ng-packagr config (root entry, shipped assets)
-|-- package.json             # Library manifest (rename before publishing)
+|-- package.json             # Library manifest (rename before publishing), entry points in `exports`
 |-- CHANGELOG.md             # One `## X.Y.Z` section per release, shipped in the package
 |-- README.md                # npm page of the published package
 |-- styles/
 |   `-- tokens.css           # Design tokens, shipped as dist/ui/styles/tokens.css
 |-- docs/                    # Storybook "Foundations" MDX pages (overview, colors, typography)
-|-- button/                  # One entry point per component: ng-package.json, index.ts,
+|-- button/                  # One entry point per component: index.ts,
 |-- input/                   # button.ts + button.spec.ts + button.stories.ts
 |-- badge/
 |-- control/                 # UI_CONTROL token shared by input and field
@@ -84,7 +83,7 @@ projects/ui/
     `-- public-api.ts        # Exports nothing on purpose
 ```
 
-Each component lives in its own folder with its spec and stories co-located. Dependency rules, enforced at lint time by [Sheriff](https://github.com/sheriff-arch/sheriff) ([sheriff.config.ts](sheriff.config.ts)): components cannot import each other unless `depRules` grants it, and shared building blocks get their own module. Each folder is a module whose `index.ts` is its barrel, and files a module wants to keep private go in an `internal/` subdirectory. Each folder is also its own entry point (`ng-package.json` + `index.ts`) so a consumer pulls in only the components it imports; `public-api.ts` exports nothing and must never re-export an entry.
+Each component lives in its own folder with its spec and stories co-located. Dependency rules, enforced at lint time by [Sheriff](https://github.com/sheriff-arch/sheriff) ([sheriff.config.ts](sheriff.config.ts)): components cannot import each other unless `depRules` grants it, and shared building blocks get their own module. Each folder is a module whose `index.ts` is its barrel, and files a module wants to keep private go in an `internal/` subdirectory. Each folder is also its own entry point (`index.ts`, declared in the `exports` of [projects/ui/package.json](projects/ui/package.json)) so a consumer pulls in only the components it imports; `public-api.ts` exports nothing and must never re-export an entry.
 
 ## Design tokens and theming
 
